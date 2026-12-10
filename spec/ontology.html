@@ -42,7 +42,7 @@ https://w3c-cg.github.io/hcls-fhir-rdf/spec/ontology.html
                     name: "Tim Prudhomme",
                     orcid: "https://orcid.org/0000-0003-4143-6524",
                     url: "mailto:tim@conceptual.systems",
-                    company: "W3C HCLS/Firely",
+                    company: "W3C HCLS CG",
                     companyURL: "https://www.w3.org/community/hclscg/",
                     w3cid: "179465"
                 },
@@ -1067,7 +1067,7 @@ fhir:Patient.contact  a  owl:Class ;
         <p>
             The FHIR ontology represents some, but not all, computable conformance rules as property restriction axioms using terms from <a>OWL 2 DL</a> 
             like <code>owl:allValuesFrom</code>, <code>owl:cardinality</code>, and <code>owl:unionOf</code>.
-            All axioms are stated with <code>rdfs:subClassOf</code>, representing necessary conditions, or logical consequences, of being an instance of a class.
+            All axioms are stated with <code>rdfs:subClassOf</code> and represent necessary conditions for being an instance of a class.
             For example: "If something is a (conformant) <code>fhir:Patient</code>, then it is only <code>fhir:active</code> related to a <code>fhir:Boolean</code>."
         </p>
 
@@ -1083,7 +1083,7 @@ fhir:Patient.contact  a  owl:Class ;
             By contrast, a necessary condition like "is only <code>fhir:active</code> related to a <code>fhir:Boolean</code>" is also true of other things, like instances of <code>fhir:Person</code> or <code>fhir:Schedule</code>.
         </p>
         <p>
-            However, sufficient conditions stated in terms of conformance might not be formalizable with OWL axioms.
+            Sufficient conditions stated in terms of conformance might not be formalizable with OWL axioms.
             Because FHIR also specifies informal, context-sensitive rules, simply conforming to the StructureDefinition for Patient may not be entirely sufficient for something to count as a FHIR Patient resource.
             FHIR resources generally must conform to the rest of the FHIR specification.
             In practice, full knowledge of any class of FHIR resources requires reading the FHIR specification and each defining <a>StructureDefinition</a>.
@@ -1107,7 +1107,7 @@ fhir:Patient.contact  a  owl:Class ;
 
             <p>
                 In practice, invalid FHIR data is exchanged, stored, and analyzed in some FHIR workflows.
-                A SPARQL query for anything that is <code>rdf:type fhir:Patient</code> will return data that includes this assertion, regardless of whether it is invalid or inconsistent with the FHIR ontology.
+                A SPARQL query for anything that is <code>rdf:type fhir:Patient</code> will return data that includes this assertion, regardless of whether it is invalid or even inconsistent with the FHIR ontology.
             </p>
 
         </section>
@@ -1604,8 +1604,11 @@ sct:60862001 skos:relatedMatch obo:HP_0000360 .
         <h2>Intellectual Rights</h2>
         <p>HL7® and FHIR® are the registered trademarks of Health Level Seven International and their use does not constitute an endorsement by HL7.</p> 
         <p>The FHIR OWL ontology is <a href="https://build.fhir.org/license.html" target="_blank">licensed</a> as part of FHIR under <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank">Creative Commons "No Rights Reserved" (CC0)</a>.</p>
-        <p>This document is published under the <a href="https://www.w3.org/community/about/agreements/cla/" target="_blank">W3C Community Contributor License Agreement (CLA)</a>. 
-        A human-readable <a href="https://www.w3.org/community/about/agreements/cla-deed/" target="_blank">summary</a> is available.
+        
+        <p>This document is not part of the FHIR specification. It is guidance to encourage interoperability between W3C standards and HL7 FHIR.
+            This document is published under the <a href="https://www.w3.org/community/about/agreements/cla/" target="_blank">W3C Community Contributor License Agreement (CLA)</a>. 
+            A human-readable <a href="https://www.w3.org/community/about/agreements/cla-deed/" target="_blank">summary</a> is available.</p>
+        
         <p>This document contains content that is copyright of SNOMED International. 
             Examples include a small number of SNOMED CT® identifiers for illustration. Use of SNOMED CT in implementations requires a license from SNOMED International.
             Implementers must have the appropriate <a href="https://www.snomed.org/get-snomed" target="_blank">SNOMED CT Affiliate license</a>.</p>
@@ -1615,9 +1618,9 @@ sct:60862001 skos:relatedMatch obo:HP_0000360 .
     <section id="acknowledgements">
         <h2>Acknowledgements</h2>
         <p>David Booth, Grahame Grieve, Anthony Mallia, Lloyd McKenzie, Eric Prud'hommeaux, and Harold Solbrig conceived of the FHIR ontology.</p>
-        <p>Tim Prudhomme authored this document. Programmers for the FHIR OWL ontology generator: Grahame Grieve and Harold Solbrig for STU3 and R4, Daniel Stone for R5, Tim Prudhomme for R6.
-        </p>
+        <p>Tim Prudhomme authored this document. Programmers for the FHIR OWL ontology generator: Grahame Grieve and Harold Solbrig for STU3 and R4, Daniel Stone for R5, Tim Prudhomme for R6.</p>
         <p>W3C HCLS Community Group (previously "Interest Group") and HL7 contributors to versions of the FHIR ontology include: Jim Balhoff, David Booth, Erich Bremer, Grahame Grieve, Detlef Grittner, Rob Hausam, Guoqian Jiang, Anthony Mallia, Josh Mandel, Lloyd McKenzie, Claude Nanjo, Tim Prudhomme, Eric Prud'hommeaux, Harold Solbrig, Daniel Stone, and Gaurav Vaidya.</p>
+        <p>No generative AI was used to write this document. The author takes full responsibility for its content.</p>
     </section>
 </body>
 
