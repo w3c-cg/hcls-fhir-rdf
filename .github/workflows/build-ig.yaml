@@ -38,7 +38,7 @@ jobs:
           node-version: "22"
 
       - name: Install SUSHI
-        run: npm install -g fsh-sushi@3.16.3
+        run: npm install -g fsh-sushi@3.21.1
 
       - name: Install Java
         uses: actions/setup-java@v4
@@ -51,7 +51,7 @@ jobs:
         run: |
           mkdir -p input-cache
           curl --fail --location --retry 3 \
-            https://github.com/HL7/fhir-ig-publisher/releases/download/3.0.1/publisher.jar \
+            https://github.com/HL7/fhir-ig-publisher/releases/download/3.0.11/publisher.jar \
             --output input-cache/publisher.jar
           sushi build .
 
@@ -83,9 +83,12 @@ jobs:
           path: ig/output/
           if-no-files-found: error
 
+
   pages:
     needs: build
+    # !cancelled() allows pages to run even if build fails
     if: >-
+      !cancelled() &&
       github.repository == 'w3c-cg/hcls-fhir-rdf' &&
       github.ref == 'refs/heads/gh-pages' &&
       (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
@@ -127,18 +130,26 @@ jobs:
           cp -R _jekyll-site/. _site/
 
       - name: Add rendered IG at /ig/
+        if: needs.build.result == 'success'
         uses: actions/download-artifact@v4
         with:
           name: ig-site
           path: _site/ig
 
       - name: Check site layout
+        env:
+          IG_BUILT: ${{ needs.build.result == 'success' }}
         run: |
           test -s _site/index.html
           test -s _site/spec/index.html
+          test -s _site/spec/ontology.html
           test -s _site/docs/utg/iri-stems-in-hl7.html
-          test -s _site/ig/index.html
-          test ! -e _site/ig/input-cache
+          if [ "$IG_BUILT" = "true" ]; then
+            test -s _site/ig/index.html
+            test ! -e _site/ig/input-cache
+          else
+            echo "::warning::IG build failed; deploying site without /ig/"
+          fi
 
       - uses: actions/upload-pages-artifact@v3
         with:
