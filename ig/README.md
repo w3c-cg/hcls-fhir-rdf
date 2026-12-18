@@ -24,7 +24,7 @@ The build follows the same structure as many FHIR IGs:
 Install Java, Node.js/npm, and Ruby first. SUSHI and Jekyll must be on `PATH`:
 
 ```sh
-npm install -g fsh-sushi
+npm install -g fsh-sushi@3.21.1
 gem install jekyll bundler
 ```
 
@@ -35,7 +35,7 @@ From the repository root, download the Publisher JAR into the gitignored cache
 cd ig
 mkdir -p input-cache
 curl --fail --location --retry 3 \
-	https://github.com/HL7/fhir-ig-publisher/releases/latest/download/publisher.jar \
+	https://github.com/HL7/fhir-ig-publisher/releases/download/3.0.11/publisher.jar \
 	--output input-cache/publisher.jar
 ```
 
